@@ -32,7 +32,7 @@ namespace TesteCNPJ.Entities
             if (tempCnpj.Length != 14)
                 throw new ExceptionCnpj("Quantidade de caracteres diferente de 14");
 
-            tempCnpj = tempCnpj.Substring(0, 12);
+            tempCnpj = tempCnpj.Substring(0, 13);
 
             for (int i = 0; i < multiplicadores1.Length; i++)
             {
@@ -66,8 +66,6 @@ namespace TesteCNPJ.Entities
             {
                 throw new ExceptionCnpj("CNPJ inválido");
             }
-
-            Console.WriteLine("CNPJ válido");
             return "OK";
         }
     }
