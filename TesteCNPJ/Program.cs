@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using TesteCNPJ.Entities;
+﻿using TesteCNPJ.Entities;
 using TesteCNPJ.Entities.Exception;
 
 namespace TesteCNPJ
@@ -11,25 +9,37 @@ namespace TesteCNPJ
         {
             Generator ger = new();
             List<string> listCnpj = new();
-            var qtn = 25;
+            var qtn = 2;
 
-            try
-            {
                 for (int i = 0; i < qtn; i++)
                 {
-                   listCnpj.Add(ger.CnpjGenerator());                    
+                   if (i % 2 == 0)
+                   {
+                     listCnpj.Add(ger.CnpjGenerator(true));
+                     continue;
+                   }
+                   listCnpj.Add(ger.CnpjGenerator(false));                    
                 }
+
+                 listCnpj.Add("111111111111111");
+                 listCnpj.Add("22222222222222");
+                 listCnpj.Add("33333333333333");
+                 listCnpj.Add("44444444444444");
+                 listCnpj.Add("32.046.711/0001-93");
                 
                 foreach (var item in listCnpj)
                 {
-                    Console.WriteLine(@$"CNPJ: {item} - {item.ValidaCnpj()}");
+                    try
+                    {
+                    Console.WriteLine(@$"CNPJ: {item}");
+                    item.ValidaCnpj();
+                    }
+                    catch(ExceptionCnpj e)
+                    {
+                        Console.WriteLine(e.Message);
+                    }
                 }
-                 
-            }
-            catch (ExceptionCnpj e)
-            {
-                Console.WriteLine($"Error: {e.Message}"); ;
+     
             }
         }
     }
-}

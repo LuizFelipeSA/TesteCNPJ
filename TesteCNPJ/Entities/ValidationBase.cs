@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Linq.Expressions;
 using System.Text.RegularExpressions;
 using TesteCNPJ.Entities.Exception;
 
@@ -14,8 +14,9 @@ namespace TesteCNPJ.Entities
 
             return cnpj;
         }
-        public static string ValidaCnpj(this string _cnpj)
+        public static void ValidaCnpj(this string _cnpj)
         {
+            try{
             int[] multiplicadores1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
             int[] multiplicadores2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
             int resto = 0;
@@ -66,7 +67,11 @@ namespace TesteCNPJ.Entities
             {
                 throw new ExceptionCnpj("CNPJ inválido");
             }
-            return "OK";
+            }
+            catch(ExceptionCnpj e)
+            {
+                throw new ExceptionCnpj(e.Message);
+            }
         }
     }
 }
