@@ -1,5 +1,4 @@
-﻿using System.Linq.Expressions;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using TesteCNPJ.Entities.Exception;
 
 namespace TesteCNPJ.Entities
@@ -7,14 +6,14 @@ namespace TesteCNPJ.Entities
     public static class Validation
     {
 
-        public static string Alfanumerico(this string _cpnj)
+        public static string Alphanumeric(this string _cpnj)
         {
             var regex = new Regex(@"[^A-Z0-9]", RegexOptions.IgnoreCase);
             var cnpj = regex.Replace(_cpnj, "");
 
             return cnpj;
         }
-        public static void ValidaCnpj(this string _cnpj)
+        public static void CnpjValidation(this string _cnpj)
         {
             try{
             int[] multiplicadores1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
@@ -23,7 +22,7 @@ namespace TesteCNPJ.Entities
             int soma = 0;
 
             var cnpjAlfa = _cnpj.Trim();
-            cnpjAlfa = cnpjAlfa.Alfanumerico();
+            cnpjAlfa = cnpjAlfa.Alphanumeric();
 
             if(cnpjAlfa.All(c => c == cnpjAlfa[0]))
                 throw new ExceptionCnpj("Formato de CNPJ inválido.");
@@ -58,7 +57,7 @@ namespace TesteCNPJ.Entities
 
             var dv2 = (resto < 2) ? 0 : resto - 11;
 
-            string digito = dv1.ToString().Alfanumerico() + dv2.ToString().Alfanumerico();
+            string digito = dv1.ToString().Alphanumeric() + dv2.ToString().Alphanumeric();
 
             tempCnpj = cnpjAlfa;
             tempCnpj = tempCnpj.Substring(12);

@@ -32,7 +32,7 @@ namespace TesteCNPJ
                     try
                     {
                     Console.WriteLine(@$"CNPJ: {item}");
-                    item.ValidaCnpj();
+                    item.CnpjValidation();
                     }
                     catch(ExceptionCnpj e)
                     {

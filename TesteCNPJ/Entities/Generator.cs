@@ -1,15 +1,11 @@
-﻿using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
-using TesteCNPJ.Entities.Exception;
-
-namespace TesteCNPJ.Entities
+﻿namespace TesteCNPJ.Entities
 {
     public class Generator
     {
         public Generator()
         {
         }
-        public static char GerarCaractereRandomico(bool permiteAlfanumerico = true)
+        public static char GenerateRandomCharacter(bool permiteAlfanumerico = true)
         {
             const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
             const string numericChars = "0123456789";
@@ -25,7 +21,7 @@ namespace TesteCNPJ.Entities
             radonChar = chars[random.Next(chars.Length)];
             return radonChar;
         }
-        public static string AplicarMascaraCnpj(string cnpj)
+        public static string ApplyMaskCnpj(string cnpj)
         {
             if (cnpj == null || cnpj.Length != 14)
                 throw new ArgumentException("CNPJ deve conter 14 dígitos.");
@@ -47,7 +43,7 @@ namespace TesteCNPJ.Entities
                     newCnpj[i] = '0';
                     continue;
                 }
-                newCnpj[i] = GerarCaractereRandomico(permiteAlfanumerico);
+                newCnpj[i] = GenerateRandomCharacter(permiteAlfanumerico);
             }
 
             string returnCnpj = "";
@@ -57,7 +53,7 @@ namespace TesteCNPJ.Entities
               returnCnpj += chars;   
             }
 
-            var tempCnpj = returnCnpj.Alfanumerico();
+            var tempCnpj = returnCnpj.Alphanumeric();
 
             for (int i = 0; i < multiplicadores1.Length; i++)
             {
@@ -72,7 +68,7 @@ namespace TesteCNPJ.Entities
 
             soma = 0;
 
-            tempCnpj = returnCnpj.Alfanumerico();
+            tempCnpj = returnCnpj.Alphanumeric();
 
             for (int i = 0; i < multiplicadores2.Length; i++)
             {
@@ -85,7 +81,7 @@ namespace TesteCNPJ.Entities
 
             returnCnpj += dv2.ToString();
 
-            return AplicarMascaraCnpj(returnCnpj.Alfanumerico());
+            return ApplyMaskCnpj(returnCnpj.Alphanumeric());
         }
     }
 }
